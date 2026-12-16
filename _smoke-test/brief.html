@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:," />
+  <title>靜心養生館（Smoke Test）品牌增長建議簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-ivory: #FAF8F4;
+      --bg-parchment: #EFECE4;
+      --bg-surface: #FFFFFF;
+      --tint-card-bg: #F6F4EE;
+      --focus-card-grad: linear-gradient(155deg, #FFFFFF 0%, #F3F1EA 100%);
+      --ink-navy: #1B362D;
+      --ink-navy-deep: #11241E;
+      --ink-body: #2F423B;
+      --ink-muted: #5F6F69;
+      --brass: #9C7A4B;
+      --brass-hover: #85663C;
+      --brass-text: #7A5D35;
+      --brass-soft: rgba(156, 122, 75, 0.14);
+      --brass-light: #D4BC8B;
+      --sage: #2A5848;
+      --sage-soft: rgba(42, 88, 72, 0.11);
+      --hairline: rgba(27, 54, 45, 0.10);
+      --bezel-bg: rgba(27, 54, 45, 0.035);
+      --dark-grad: linear-gradient(150deg, #1F3E34 0%, #11241E 100%);
+      --wa-green: #1B5E43;
+      --wa-shadow: rgba(27, 94, 67, 0.50);
+      --radial-tint: rgba(156, 122, 75, 0.10);
+      --ambient-shadow: 0 20px 50px -16px rgba(20, 36, 58, 0.08), 0 4px 16px -6px rgba(20, 36, 58, 0.04);
+      --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+      --font-serif: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
+      --font-latin-serif: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-ivory);
+      color: var(--ink-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-ivory);
+      line-height: 1.78;
+      padding-bottom: 84px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Floating Top Bar (Screen Only) */
+    .top-bar-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 16px 16px 0;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      max-width: 964px;
+      padding: 8px 10px 8px 22px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 14px 36px -12px rgba(20, 36, 58, 0.14), inset 0 0 0 1px var(--hairline);
+    }
+
+    .top-bar-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .top-bar-zh {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink-navy);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-bar-tag {
+      font-size: 0.8rem;
+      color: var(--brass-text);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill-soft {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-navy);
+      background: var(--bezel-bg);
+      white-space: nowrap;
+      transition: background-color 0.35s var(--ease-fluid);
+    }
+
+    .btn-pill-soft:hover {
+      background: rgba(20, 36, 58, 0.10);
+    }
+
+    .btn-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 7px 7px 18px;
+      border-radius: 999px;
+      background: var(--ink-navy);
+      color: #FDFBF7;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.45s var(--ease-fluid), background-color 0.45s var(--ease-fluid);
+    }
+
+    .btn-switch:hover {
+      background: var(--ink-navy-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(214, 183, 126, 0.22);
+      color: var(--brass-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Double-Bezel Cards */
+    .bezel-outer {
+      background: var(--bezel-bg);
+      padding: 6px;
+      border-radius: 26px;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+
+    .bezel-inner {
+      background: var(--bg-surface);
+      border-radius: 20px;
+      box-shadow: var(--ambient-shadow);
+      overflow: hidden;
+    }
+
+    /* Cover Header Card */
+    .brief-hero {
+      margin-top: 28px;
+      margin-bottom: 36px;
+    }
+
+    .brief-hero-inner {
+      background: var(--dark-grad);
+      color: #F7F3EC;
+      padding: 46px 48px 42px;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brief-hero-inner::before {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214, 183, 126, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      color: var(--brass-text);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-dark {
+      background: rgba(214, 183, 126, 0.18);
+      color: var(--brass-light);
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass-light);
+    }
+
+    .brief-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.3;
+      color: #FDFBF7;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .brief-hero .subtitle {
+      font-size: 1rem;
+      color: rgba(247, 243, 236, 0.82);
+      max-width: 700px;
+      line-height: 1.8;
+      margin-bottom: 26px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .meta-item label {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--brass-light);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      font-size: 0.9rem;
+      color: #FDFBF7;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-num {
+      font-family: var(--font-latin-serif);
+      font-size: 0.95rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--brass-text);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+      color: var(--ink-navy);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .section-head p {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* 4 Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .pillar-card {
+      padding: 24px 26px;
+      height: 100%;
+    }
+
+    .pillar-tag {
+      font-family: var(--font-latin-serif);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--brass-text);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--ink-navy);
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--ink-body);
+      line-height: 1.75;
+    }
+
+    /* Audit Table */
+    .audit-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.89rem;
+    }
+
+    table.audit-table thead th {
+      background: var(--bg-parchment);
+      color: var(--ink-navy);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    table.audit-table tbody td {
+      padding: 16px 18px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--hairline);
+      line-height: 1.7;
+    }
+
+    table.audit-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .dim-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--ink-navy);
+      min-width: 130px;
+    }
+
+    .fix-highlight {
+      color: var(--ink-navy);
+      font-weight: 500;
+    }
+
+    /* Tip Callout */
+    .tip-callout {
+      background: var(--bg-parchment);
+      border-left: 3.5px solid var(--brass);
+      padding: 18px 22px;
+      border-radius: 0 16px 16px 0;
+      margin-bottom: 22px;
+      font-size: 0.93rem;
+      color: var(--ink-navy);
+    }
+
+    .tip-callout strong {
+      color: var(--brass-text);
+    }
+
+    /* Roadmap Stages */
+    .stages-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stage-card {
+      padding: 26px 30px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stage-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--ink-navy);
+      color: var(--brass-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .stage-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--ink-navy);
+    }
+
+    .stage-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.91rem;
+    }
+
+    .stage-list li {
+      position: relative;
+      padding-left: 16px;
+      line-height: 1.75;
+    }
+
+    .stage-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass);
+    }
+
+    .stage-list strong {
+      color: var(--ink-navy);
+    }
+
+    /* Meeting Focus Box */
+    .focus-card {
+      padding: 30px 34px;
+      background: var(--focus-card-grad);
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .focus-item {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+
+    .focus-num {
+      font-family: var(--font-latin-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--brass);
+      line-height: 1;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .focus-item h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--ink-navy);
+      margin-bottom: 6px;
+    }
+
+    .focus-item p {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    /* Bottom Web CTA Banner (Hidden in Print) */
+    .web-demo-cta {
+      margin-top: 32px;
+      padding: 28px 34px;
+      border-radius: 22px;
+      background: var(--ink-navy);
+      color: #FDFBF7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .web-demo-cta h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+      color: #FDFBF7;
+    }
+
+    .web-demo-cta p {
+      font-size: 0.9rem;
+      color: rgba(247, 243, 236, 0.8);
+    }
+
+    .btn-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 8px 8px 22px;
+      border-radius: 999px;
+      background: var(--brass);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.4s var(--ease-fluid);
+    }
+
+    .btn-brass:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-brass .btn-circle {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .brief-footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Tablet / Mobile */
+    @media screen and (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .brief-hero-inner { padding: 30px 22px; }
+      .meta-strip, .pillars-grid, .focus-grid { grid-template-columns: 1fr; }
+      .stage-card, .focus-card { padding: 22px 20px; }
+      .top-bar-tag { display: none; }
+      .top-bar { padding: 7px 8px 7px 14px; gap: 8px; }
+      .top-bar-zh { font-size: 0.84rem; }
+      .btn-pill-soft { padding: 6px 10px; font-size: 0.78rem; }
+      .btn-switch { padding: 5px 6px 5px 12px; font-size: 0.78rem; gap: 6px; }
+      .btn-circle { width: 24px; height: 24px; }
+    }
+
+    @media screen and (max-width: 680px) {
+      table.audit-table,
+      table.audit-table tbody,
+      table.audit-table tr,
+      table.audit-table td {
+        display: block;
+        width: 100%;
+      }
+      table.audit-table thead {
+        display: none;
+      }
+      table.audit-table tbody tr {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      table.audit-table tbody tr:last-child {
+        border-bottom: none;
+      }
+      table.audit-table tbody td {
+        padding: 4px 0;
+        border-bottom: none;
+      }
+      table.audit-table tbody td[data-label]::before {
+        content: attr(data-label) "：";
+        font-weight: 700;
+        color: var(--ink-navy);
+      }
+      .dim-title {
+        font-size: 1rem;
+        margin-bottom: 4px;
+      }
+    }
+
+    /* ===================== PRINT / A4 PDF STYLING ===================== */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html {
+        font-size: 13px;
+        background: #FFFFFF;
+      }
+
+      body {
+        background: #FFFFFF;
+        padding-bottom: 0;
+        line-height: 1.6;
+      }
+
+      .top-bar-wrap, .web-demo-cta {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .brief-hero {
+        margin-top: 0;
+        margin-bottom: 18px;
+      }
+
+      .brief-hero-inner {
+        padding: 24px 28px 22px;
+        border-radius: 14px;
+      }
+
+      .brief-hero h1 {
+        font-size: 1.65rem;
+        margin-bottom: 8px;
+      }
+
+      .brief-hero .subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+
+      .meta-strip {
+        padding-top: 12px;
+        gap: 10px;
+      }
+
+      .bezel-outer {
+        padding: 3px;
+        border-radius: 14px;
+        box-shadow: none;
+        border: 1px solid var(--hairline);
+        background: var(--tint-card-bg);
+      }
+
+      .bezel-inner {
+        border-radius: 11px;
+        box-shadow: none;
+      }
+
+      .section {
+        margin-bottom: 18px;
+      }
+
+      .section-head {
+        margin-bottom: 10px;
+        break-inside: avoid;
+        break-after: avoid;
+      }
+
+      .section-head h2 {
+        font-size: 1.25rem;
+      }
+
+      .pillars-grid {
+        gap: 10px;
+      }
+
+      .pillar-card {
+        padding: 13px 15px;
+      }
+
+      .pillar-card p {
+        font-size: 0.85rem;
+        line-height: 1.58;
+      }
+
+      .bezel-outer, .stage-card, .focus-item, tr {
+        break-inside: avoid;
+      }
+
+      table.audit-table {
+        font-size: 0.82rem;
+      }
+
+      table.audit-table thead th,
+      table.audit-table tbody td {
+        padding: 9px 11px;
+        line-height: 1.55;
+      }
+
+      .tip-callout {
+        padding: 11px 15px;
+        margin-bottom: 12px;
+        font-size: 0.86rem;
+      }
+
+      .stages-stack {
+        gap: 10px;
+      }
+
+      .stage-card {
+        padding: 14px 18px;
+      }
+
+      .stage-header {
+        margin-bottom: 8px;
+      }
+
+      .stage-list {
+        gap: 6px;
+        font-size: 0.85rem;
+      }
+
+      .stage-list li {
+        line-height: 1.58;
+      }
+
+      .stage-list li::before {
+        top: 8px;
+      }
+
+      .focus-card {
+        padding: 16px 20px;
+      }
+
+      .focus-grid {
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .focus-item {
+        padding: 12px 14px;
+      }
+
+      .focus-item p {
+        font-size: 0.83rem;
+        line-height: 1.55;
+      }
+
+      .brief-footer {
+        margin-top: 14px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Switch Bar (Tablet/Web Only) -->
+  <div class="top-bar-wrap">
+    <div class="top-bar">
+      <div class="top-bar-brand">
+        <span class="top-bar-zh">靜心養生館 · 品牌增長簡報</span>
+        <span class="top-bar-tag">Executive Brief</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="ideas.html" class="btn-pill-soft">創新靈感卡</a>
+        <a href="./" class="btn-switch">
+          切換瀏覽示範官網
+          <span class="btn-circle" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- COVER HEADER -->
+    <header class="brief-hero">
+      <div class="bezel-outer">
+        <div class="brief-hero-inner">
+          <div class="eyebrow eyebrow-dark">
+            <span class="eyebrow-dot"></span>
+            品牌現況體檢 × 90 天客源與留存增長建議
+          </div>
+          <h1>靜心養生館（Smoke Test）<br />
+            品牌知名度與預約轉化建議簡報</h1>
+          <p class="subtitle">針對中環／銅鑼灣精品養生門店之線上承接窗口、海報時效感與口碑轉介紹路徑進行系統體檢，設計零硬銷、高信任度的輕量增長路徑。</p>
+          <div class="meta-strip">
+            <div class="meta-item">
+              <label>測試對象</label>
+              <span>靜心養生館（Smoke Test）</span>
+            </div>
+            <div class="meta-item">
+              <label>採用視覺主題</label>
+              <span>sage-wellness（東方療癒風）</span>
+            </div>
+            <div class="meta-item">
+              <label>測試目的</label>
+              <span>驗證模板渲染、A4 PDF 與上下架閉環</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: CORE ASSETS -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-num">Section 01 / Brand Assets</span>
+        <h2>核心優勢盤點：門店為何具備高複購潛力？</h2>
+        <p>從真實客源反饋整理出 4 項最能建立中產客戶安心感的品牌資產：</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="bezel-outer">
+          <div class="bezel-inner pillar-card">
+            <span class="pillar-tag">01 · Craft &amp; Heritage</span>
+            <h3>老師傅手藝與溫熱調理經驗</h3>
+            <p>結合傳統溫灸推拿與現代筋膜放鬆手法，熟客回頭率穩定，具備口碑轉介紹基礎。</p>
+          </div>
+        </div>
+        <div class="bezel-outer">
+          <div class="bezel-inner pillar-card">
+            <span class="pillar-tag">02 · Quiet Sanctuary</span>
+            <h3>市中心靜謐私人療癒空間</h3>
+            <p>獨立單人護理房與暖燈草本香氛氛圍，精準切中金融區上班族與重視私隱之女性客群。</p>
+          </div>
+        </div>
+        <div class="bezel-outer">
+          <div class="bezel-inner pillar-card">
+            <span class="pillar-tag">03 · Non-Pushy Culture</span>
+            <h3>絕不硬銷套票的安心口碑</h3>
+            <p>以細心聆聽身體狀況與柔和調理為主，消除顧客最反感的「黑房推銷」焦慮。</p>
+          </div>
+        </div>
+        <div class="bezel-outer">
+          <div class="bezel-inner pillar-card">
+            <span class="pillar-tag">04 · High-Touch Care</span>
+            <h3>課後養生茶與居家護理提醒</h3>
+            <p>每次護理後提供簡單實用的家居舒緩建議，天然適合轉化成高黏性短視頻與電子指南。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DIAGNOSTIC AUDIT -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-num">Section 02 / Current Audit</span>
+        <h2>現況快速體檢：最容易流失新客的 4 個關鍵位</h2>
+        <p>檢視現行宣傳海報與社交平台窗口後，建議優先修復以下承接斷點：</p>
+      </div>
+
+      <div class="bezel-outer">
+        <div class="bezel-inner audit-table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>檢視維度</th>
+                <th>現況觀察</th>
+                <th>對潛在客戶的影響</th>
+                <th>優先優化方向</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="dim-title">1. 預約入口分散</td>
+                <td data-label="現況觀察">電話與海報二維碼混雜，手機端瀏覽舊圖時無法直接點按發送 WhatsApp 查詢。</td>
+                <td data-label="對潛在客戶的影響">下班後滑手機的潛在客人想約但嫌麻煩，看過便滑走。</td>
+                <td data-label="優先優化方向" class="fix-highlight">建立一鍵 WhatsApp 預約單頁，先選部位與時段，3 秒直達。</td>
+              </tr>
+              <tr>
+                <td class="dim-title">2. 舊版海報資訊雜亂</td>
+                <td data-label="現況觀察">仍保留前年節日優惠海報與細小文字，與現場精緻安靜的環境感有落差。</td>
+                <td data-label="對潛在客戶的影響">新客難以一眼感受高階療癒質感，容易被當成普通街坊推拿。</td>
+                <td data-label="優先優化方向" class="fix-highlight">換上東方療癒風乾淨排版，清晰區分初次體驗與深度月卡。</td>
+              </tr>
+              <tr>
+                <td class="dim-title">3. 搜尋與短視頻空缺</td>
+                <td data-label="現況觀察">缺乏持續輸出的粵語養生短片，新客主要靠少數熟客口耳相傳。</td>
+                <td data-label="對潛在客戶的影響">淡季客流量波動明顯，無法持續累積同區高淨值新客。</td>
+                <td data-label="優先優化方向" class="fix-highlight">每月固定 8 條 40 秒不露臉手部手法與居家舒緩科普短片。</td>
+              </tr>
+              <tr>
+                <td class="dim-title">4. 初次體驗門檻</td>
+                <td data-label="現況觀察">官網或 IG 只有單次正價列表，缺少零壓力「先了解自己體質」的小鉤子。</td>
+                <td data-label="對潛在客戶的影響">觀望期長，未預約的瀏覽者沒有留下任何後續跟進聯絡。</td>
+                <td data-label="優先優化方向" class="fix-highlight">推出「免費 3 問肩頸睡眠微評估」，溫柔沉澱名單再引導預約。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 90-DAY ROADMAP -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-num">Section 03 / 90-Day Growth Roadmap</span>
+        <h2>90 天增長藍圖：「高信任曝光 × 穩健預約」三步路徑</h2>
+      </div>
+
+      <div class="tip-callout">
+        <strong>核心策略原則：</strong>不用門店人員對鏡尬演，只需用店內實景與手部調理空鏡搭配柔和粵語旁白，即可穩定吸納同頻高質感客源。
+      </div>
+
+      <div class="stages-stack">
+        <div class="bezel-outer">
+          <div class="bezel-inner stage-card">
+            <div class="stage-header">
+              <span class="stage-pill">階段一 · 第 1–2 週</span>
+              <h3>煥新線上承接頁與一鍵預約</h3>
+            </div>
+            <ul class="stage-list">
+              <li><strong>統一高級療癒視覺：</strong>確立東方療癒風主調，清走過時海報與雜亂價格貼紙。</li>
+              <li><strong>一鍵 WhatsApp 選時段：</strong>讓新客在頁面上直接點選困擾部位（肩頸／睡眠／水腫）一秒查詢。</li>
+              <li><strong>安心承諾置頂：</strong>明示「全程不設硬銷套票」，直接打消新客最大心理防線。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bezel-outer">
+          <div class="bezel-inner stage-card">
+            <div class="stage-header">
+              <span class="stage-pill">階段二 · 第 2–4 週</span>
+              <h3>分層項目設計與轉介紹禮遇</h3>
+            </div>
+            <ul class="stage-list">
+              <li><strong>首次安心體驗價：</strong>設計一次完整的核心舒緩體驗，讓手藝自己說話。</li>
+              <li><strong>老客帶新客雙享禮：</strong>熟客分享專屬邀請卡，雙方各獲 15 分鐘加鐘或草本包禮遇。</li>
+              <li><strong>企業午間舒壓合作：</strong>整理 1 頁公司福利體驗方案，觸及鄰近寫字樓團隊。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bezel-outer">
+          <div class="bezel-inner stage-card">
+            <div class="stage-header">
+              <span class="stage-pill">階段三 · 第 1–3 個月</span>
+              <h3>不露臉短視頻矩陣與自動排期</h3>
+            </div>
+            <ul class="stage-list">
+              <li><strong>每月 8 條標準化短片：</strong>一次同步發佈至 YouTube Shorts、FB Reels 與 IG Reels。</li>
+              <li><strong>節氣養生科普主力：</strong>圍繞潮濕祛濕、轉季失眠與久坐肩頸做 40 秒實用提醒。</li>
+              <li><strong>零操作自動排程：</strong>由自動化工具按固定晚間黃金時段準時發佈，主理人專心服務客人。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DISCUSSION POINTS -->
+    <section class="section">
+      <div class="bezel-outer">
+        <div class="bezel-inner focus-card">
+          <div class="section-head" style="margin-bottom: 12px;">
+            <span class="section-num">Section 04 / Next Conversation</span>
+            <h2>會面交流焦點：先對齊最省力的落地節奏</h2>
+          </div>
+
+          <div class="focus-grid">
+            <div class="focus-item">
+              <span class="focus-num">01</span>
+              <h4>主力療程焦點</h4>
+              <p>未來一季最想集中放大哪一項王牌調理？（如睡眠修復、肩頸鬆筋或溫熱宮寒護理？）</p>
+            </div>
+            <div class="focus-item">
+              <span class="focus-num">02</span>
+              <h4>空鏡素材配合</h4>
+              <p>每兩週能否用手機順手拍 3 段 10 秒店內燈光、倒茶與手部調理空鏡（全程不露臉）？</p>
+            </div>
+            <div class="focus-item">
+              <span class="focus-num">03</span>
+              <h4>預約時段上限</h4>
+              <p>每日可承接的新客體驗名額上限，確保老客服務質素不被稀釋。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web-Only Jump Banner to Demo Website -->
+    <div class="web-demo-cta">
+      <div>
+        <h3>已同步渲染：東方療癒風示範官網</h3>
+        <p>點按右側按鈕即可檢視 sage-wellness 色系渲染效果與互動預約表單。</p>
+      </div>
+      <a href="./" class="btn-brass">
+        立即預覽全新示範官網
+        <span class="btn-circle" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <div class="brief-footer">
+      本文件僅為 Client Pitch Kit V1.1 系統冒煙測試輸出（Smoke Test Only）
+    </div>
+
+  </main>
+</body>
+</html>

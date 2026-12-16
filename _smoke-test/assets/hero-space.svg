@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="660" viewBox="0 0 800 660">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F3E34"/>
+      <stop offset="100%" stop-color="#11241E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="660" fill="url(#bg)"/>
+  <circle cx="620" cy="140" r="180" fill="#9C7A4B" opacity="0.18"/>
+  <rect x="72" y="88" width="656" height="484" rx="28" fill="none" stroke="#D4BC8B" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="400" y="310" fill="#FDFBF7" font-family="Georgia, serif" font-size="38" text-anchor="middle">SAGE WELLNESS STUDIO</text>
+  <text x="400" y="365" fill="#D4BC8B" font-family="sans-serif" font-size="22" text-anchor="middle">SMOKE TEST · CLIENT PITCH KIT V1.1</text>
+</svg>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:," />
+  <title>靜心養生館（Smoke Test）4 合 1 預覽總入口</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #FAF8F4;
+      --bg-parchment: #EFECE4;
+      --bg-surface: #FFFFFF;
+      --tint-card-bg: #F6F4EE;
+      --focus-card-grad: linear-gradient(155deg, #FFFFFF 0%, #F3F1EA 100%);
+      --ink-navy: #1B362D;
+      --ink-navy-deep: #11241E;
+      --ink-body: #2F423B;
+      --ink-muted: #5F6F69;
+      --brass: #9C7A4B;
+      --brass-hover: #85663C;
+      --brass-text: #7A5D35;
+      --brass-soft: rgba(156, 122, 75, 0.14);
+      --brass-light: #D4BC8B;
+      --sage: #2A5848;
+      --sage-soft: rgba(42, 88, 72, 0.11);
+      --hairline: rgba(27, 54, 45, 0.10);
+      --bezel-bg: rgba(27, 54, 45, 0.035);
+      --dark-grad: linear-gradient(150deg, #1F3E34 0%, #11241E 100%);
+      --wa-green: #1B5E43;
+      --wa-shadow: rgba(27, 94, 67, 0.50);
+      --radial-tint: rgba(156, 122, 75, 0.10);
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(ellipse 65% 45% at 85% 10%, var(--radial-tint), transparent 65%), var(--bg-ivory);
+      color: var(--ink-body);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 920px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      color: var(--brass-text);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      color: var(--ink-navy);
+      margin-bottom: 10px;
+    }
+    .sub {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card-outer {
+      background: var(--bezel-bg);
+      padding: 6px;
+      border-radius: 26px;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      transition: transform 0.45s var(--ease);
+    }
+    .card-outer:hover {
+      transform: translateY(-4px);
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 28px 26px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 18px 42px -18px rgba(20, 36, 58, 0.11);
+    }
+    .card.is-dark {
+      background: var(--dark-grad);
+      color: #FDFBF7;
+    }
+    .num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--brass);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card.is-dark .num { color: var(--brass-light); }
+    .card h2 {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--ink-navy);
+      margin-bottom: 8px;
+    }
+    .card.is-dark h2 { color: #FDFBF7; }
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+    .card.is-dark p { color: rgba(247, 243, 236, 0.8); }
+    .go {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-navy);
+    }
+    .card.is-dark .go { color: var(--brass-light); }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <div class="eyebrow">SAGE WELLNESS · 4 IN 1 SMOKE TEST HUB</div>
+      <h1>靜心養生館會面資料總入口（系統測試）</h1>
+      <p class="sub">本頁面用於驗收 Client Pitch Kit V1.1 模板渲染、換色系統、A4 PDF 及 GitHub Pages 一鍵上下架閉環</p>
+    </header>
+
+    <section class="grid">
+      <div class="card-outer">
+        <a href="brief.html" class="card">
+          <div>
+            <span class="num">01 / Executive Brief</span>
+            <h2>品牌體檢與 90 天增長簡報</h2>
+            <p>平板直讀版：4 大信任資產盤點、現況體檢對照表與三階段可持續增長藍圖。</p>
+          </div>
+          <span class="go">點此開啟簡報 →</span>
+        </a>
+      </div>
+
+      <div class="card-outer">
+        <a href="ideas.html" class="card">
+          <div>
+            <span class="num">02 / Blue-Ocean Ideas</span>
+            <h2>藍海創新服務靈感卡（3 大企劃）</h2>
+            <p>跨界組合：企業高壓調頻午休房、產後媽媽睡眠修復營、銀髮族經絡養生沙龍。</p>
+          </div>
+          <span class="go">點此開啟靈感卡 →</span>
+        </a>
+      </div>
+
+      <div class="card-outer">
+        <a href="./" class="card is-dark">
+          <div>
+            <span class="num">03 / Website Prototype</span>
+            <h2>東方療癒風示範官網</h2>
+            <p>採用 sage-wellness 色系渲染，含免費體質評估互動表單與一鍵 WhatsApp 預約。</p>
+          </div>
+          <span class="go">立即預覽示範官網 →</span>
+        </a>
+      </div>
+
+      <div class="card-outer">
+        <a href="_smoke-test-brief.pdf" class="card" target="_blank" rel="noopener">
+          <div>
+            <span class="num">04 / Offline A4 PDF</span>
+            <h2>3 頁 A4 離線精美 PDF 簡報</h2>
+            <p>Playwright + Edge 自動匯出並經過頁數與對比度驗證，支援平板離線展示。</p>
+          </div>
+          <span class="go">開啟 / 下載 PDF →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
